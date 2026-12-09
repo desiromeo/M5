@@ -1,0 +1,6 @@
+{
+  "name": "Grâce & David — Mariage",
+  "description": "Invitation officielle et billet d'entrée personnalisé pour le mariage de Grâce & David, le samedi 13 mars 2027 à la Salle Les Jardins, Gombe, Kinshasa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

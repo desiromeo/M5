@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-espresso-950: #160d09;
+  --color-espresso-900: #1e120c;
+  --color-espresso-800: #2b1a12;
+  --color-terracotta-600: #9a4329;
+  --color-champagne-200: #ffd3b6;
+  --color-champagne-100: #fff4ea;
+  --color-ivory-50: #faf5ef;
+  --color-taupe-300: #d7c3b3;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #160d09;
+    color: #faf5ef;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(255, 211, 182, 0.28);
+    color: #faf5ef;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Soft edge fade for borderless couple portrait */
+.portrait-borderless-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Perforated luxury ticket notch mask */
+.ticket-perforated {
+  --notch-y: 164px;
+  --notch-r: 14px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch-r) at left calc(100% - var(--notch-y)), transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch-r) at right calc(100% - var(--notch-y)), transparent 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch-r) at left calc(100% - var(--notch-y)), transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch-r) at right calc(100% - var(--notch-y)), transparent 97%, #000) right / 51% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dedicated print layout for saving ticket as PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1e120c !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-ticket {
+    max-width: 430px !important;
+    margin: 24px auto !important;
+    border: 1px solid #d7c3b3 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
